@@ -26,6 +26,13 @@ module "cce" {
 }
 ```
 
+For different node pool limits per availability zone, set
+`autoscaler_node_max_by_zone`, for example
+`{ "eu-de-01" = 35, "eu-de-02" = 19, "eu-de-03" = 12 }`. Zones not present in
+the map continue to use `autoscaler_node_max`. Map keys must be configured in
+`node_availability_zones` and each value must be an integer no lower than the
+effective `autoscaler_node_min`.
+
 > **WARNING:** The parameter `node_config.node_storage_encryption_enabled` should be kept as `false` unless an agency for EVS is created with:
 >
 > - Agency Name = `EVSAccessKMS`
@@ -199,6 +206,7 @@ No modules.
 | <a name="input_node_count"></a> [node\_count](#input\_node\_count) | Number of nodes to create | `number` | n/a | yes |
 | <a name="input_node_flavor"></a> [node\_flavor](#input\_node\_flavor) | Node specifications in otc flavor format | `string` | n/a | yes |
 | <a name="input_autoscaler_node_max"></a> [autoscaler\_node\_max](#input\_autoscaler\_node\_max) | Maximum limit of servers to create | `number` | `10` | no |
+| <a name="input_autoscaler_node_max_by_zone"></a> [autoscaler\_node\_max\_by\_zone](#input\_autoscaler\_node\_max\_by\_zone) | Maximum node count per availability zone; unspecified zones use autoscaler\_node\_max. | `map(number)` | `{}` | no |
 | <a name="input_autoscaler_node_min"></a> [autoscaler\_node\_min](#input\_autoscaler\_node\_min) | Lower bound of servers to always keep (default: <node\_count>) | `number` | `null` | no |
 | <a name="input_autoscaler_version"></a> [autoscaler\_version](#input\_autoscaler\_version) | Version of the Autoscaler Addon Template | `string` | `"latest"` | no |
 | <a name="input_cluster_annotations"></a> [cluster\_annotations](#input\_cluster\_annotations) | CCE cluster annotations, key/value pair format. This field is not stored in the database and is used only to specify the add-ons to be installed in the cluster. | `map(string)` | `{}` | no |

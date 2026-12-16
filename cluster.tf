@@ -88,6 +88,16 @@ resource "opentelekomcloud_cce_cluster_v3" "cluster" {
 
   lifecycle {
     ignore_changes = [multi_az]
+
+    precondition {
+      condition     = length(setsubtract(toset(keys(var.autoscaler_node_max_by_zone)), var.node_availability_zones)) == 0
+      error_message = "Every autoscaler_node_max_by_zone key must be included in node_availability_zones."
+    }
+
+    precondition {
+      condition     = alltrue([for limit in values(var.autoscaler_node_max_by_zone) : try(limit >= local.autoscaler_node_min, false)])
+      error_message = "Each autoscaler_node_max_by_zone value must be at least autoscaler_node_min, or node_count if autoscaler_node_min is not set."
+    }
   }
 
   depends_on = [errorcheck_is_valid.cluster_container_network_type]
