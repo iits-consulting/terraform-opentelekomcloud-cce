@@ -45,7 +45,7 @@ resource "opentelekomcloud_cce_node_pool_v3" "cluster_node_pool" {
 
   scale_enable             = var.cluster_enable_scaling
   min_node_count           = local.autoscaler_node_min
-  max_node_count           = var.autoscaler_node_max
+  max_node_count           = lookup(var.autoscaler_node_max_by_zone, each.value, var.autoscaler_node_max)
   scale_down_cooldown_time = 15
   priority                 = 1
   user_tags                = var.tags

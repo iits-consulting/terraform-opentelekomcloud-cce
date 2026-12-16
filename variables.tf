@@ -339,6 +339,17 @@ variable "autoscaler_node_max" {
   default     = 10
 }
 
+variable "autoscaler_node_max_by_zone" {
+  type        = map(number)
+  description = "Maximum node count per availability zone; unspecified zones use autoscaler_node_max."
+  default     = {}
+
+  validation {
+    condition     = alltrue([for limit in values(var.autoscaler_node_max_by_zone) : try(limit >= 0 && limit == floor(limit), false)])
+    error_message = "Each autoscaler_node_max_by_zone value must be a non-negative integer."
+  }
+}
+
 variable "autoscaler_node_min" {
   type        = number
   description = "Lower bound of servers to always keep (default: <node_count>)"
